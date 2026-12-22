@@ -1,0 +1,9 @@
+{
+  "name": "wording-support-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "test": "node --test", "typecheck": "tsc --noEmit", "start": "node checker.ts reference.txt answer.txt" },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "~5.9.3" }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "cooking: exact instruction",
+    "reference": "The rice needs 15 minutes.",
+    "answer": "The rice needs 15 minutes.",
+    "expected": ["supported"]
+  },
+  {
+    "name": "laundry: changed duration",
+    "reference": "The wash cycle takes 30 minutes.",
+    "answer": "The wash cycle takes 45 minutes.",
+    "expected": ["contradicted"]
+  },
+  {
+    "name": "gardening: omitted detail",
+    "reference": "Water plants in the morning.",
+    "answer": "Water plants.",
+    "expected": ["partial"]
+  }
+]
