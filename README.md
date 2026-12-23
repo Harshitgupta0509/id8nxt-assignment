@@ -2,7 +2,6 @@
 
 Checks an AI answer against a reference TXT file, claim by claim: **wording support, not truth**. Works across topics with no models, APIs, runtime dependencies or build step.
 
-Codex wrote the code and all test cases under my direction.
 
 ## Run
 
