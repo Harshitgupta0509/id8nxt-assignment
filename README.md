@@ -38,6 +38,19 @@ Reference ranking counts matching important-word occurrences, excluding numbers,
 
 Reasons list differing words, numbers, units or negation. Tied evidence is shown. Inputs are never executed or treated as instructions.
 
+## How it improved
+
+Each version was tested on new sentences and tricky
+false claims. The goal was to stop false claims from being marked
+`supported`. These extra checks were run separately and are not all in
+this repo.
+
+| Version | Problem found | Fix |
+|---|---|---|
+| First draft | Approved 13 of 25 tricky false claims. A condition on the next line was missed, "was free" matched "is free", and "does not" was not always seen as a contradiction. | Joined wrapped lines, kept is/was different, fixed the "does" bug and stopped splitting sentences with words like "until". |
+| Second version | Down to 6 of 25. But 18 new tricks found 9 more wrong approvals, such as wrapped bullets and "offered" matching "offers". | Joined indented bullet lines and stopped treating past and present tense as equal. |
+| Final version | 6 of the first 25 and 4 of the 18 newer tricks still get through, mostly because of headings and context. | Left as known limits, because fixing them needs an understanding of context, not more word rules. |
+
 ## Tests and limits
 
 Tests load `cases.json` (three everyday topics) and `extra-cases.json` (regressions and edge cases). Expectations are set before execution, not changed to make tests pass. One expected verdict (the “simple past form” case) was intentionally changed from `supported` to `partial` when the past-tense rule changed. Tests check verdicts, unexpected approvals, text preservation and CLI errors. See `FUNCTIONS.md` for the function walkthrough.
